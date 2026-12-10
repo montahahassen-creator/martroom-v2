@@ -27,7 +27,7 @@ else:
         "smoke": rng.normal(130, 35, 600).clip(20, 260)
     })
     features.to_csv(CSV, index=False)
-    print("Dataset synthétique créé.")
+    print("Dataset syn  thétique créé.")
 
 model = IsolationForest(n_estimators=150, contamination=0.05, random_state=42)
 model.fit(features)
