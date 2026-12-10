@@ -1,0 +1,9 @@
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+ai/smartroom_model.pkl
+.idea/
+.vscode/
+target/
+*.log

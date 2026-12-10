@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartRoom v2.0 — Supervision</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>SmartRoom <span class="version">v2.0</span></h1>
+        <p class="subtitle">Surveillance environnementale &amp; évacuation automatique</p>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-neutral" id="aiBadge">IA : Vérification...</span>
+        <span class="badge badge-neutral" id="connBadge"><span class="dot" id="connDot"></span>Connexion...</span>
+      </div>
+    </header>
+
+    <!-- Bloc 1 : Bandeau d'état unique -->
+    <section class="status-banner status-normal" id="statusBanner" aria-live="polite">
+      <div class="status-icon" id="statusIcon">✓</div>
+      <div class="status-text">
+        <strong id="statusTitle">SYSTÈME NORMAL</strong>
+        <span id="statusDetail">En attente de la première mesure...</span>
+      </div>
+      <span class="status-time" id="lastUpdate">--</span>
+    </section>
+
+    <!-- Bloc 2 : Grille de 4 indicateurs essentiels -->
+    <section class="kpi-grid" aria-label="Indicateurs actuels">
+      <article class="kpi-card">
+        <span class="kpi-label">Température</span>
+        <div class="kpi-value"><strong id="tempValue">--</strong><small>°C</small></div>
+        <span class="kpi-hint">Seuil critique : 20.0 °C</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">Humidité</span>
+        <div class="kpi-value"><strong id="humidityValue">--</strong><small>%</small></div>
+        <span class="kpi-hint">Capteur DHT11</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">Gaz / Fumée (MQ-2)</span>
+        <div class="kpi-value"><strong id="smokeValue">--</strong><small>/ 1023</small></div>
+        <span class="kpi-hint">Seuil critique : 150</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">État de la Porte</span>
+        <div class="door-state" id="doorBadge">FERMÉE 0°</div>
+        <span class="kpi-hint" id="doorHint">Servomoteur D9</span>
+      </article>
+    </section>
+
+    <!-- Bloc 3 : Graphique linéaire compact (20 dernières mesures) -->
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>Évolution récente (20 dernières mesures)</h2>
+        <div class="legend">
+          <span><i class="swatch swatch-temp"></i>Température (°C)</span>
+          <span><i class="swatch swatch-smoke"></i>Gaz / Fumée (MQ-2)</span>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Bloc 4 : Tableau synthétique des 5 dernières alertes -->
+    <section class="card">
+      <div class="card-head">
+        <h2>5 dernières alertes</h2>
+        <span class="muted-tag" id="alertTotal">0 alerte</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date / Heure</th>
+              <th>Type</th>
+              <th>Message</th>
+              <th>Gravité</th>
+            </tr>
+          </thead>
+          <tbody id="alertsBody">
+            <tr>
+              <td colspan="4" class="empty">Aucune alerte enregistrée.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
